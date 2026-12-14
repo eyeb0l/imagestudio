@@ -525,6 +525,8 @@ struct SVGAuthorTests {
         #expect((try body(settings)["svg"] as? [String: String]) == ["model": "gpt-6.2-astra"])
         settings.svgAuthor = .sol62
         #expect((try body(settings)["svg"] as? [String: String]) == ["model": "gpt-6.2-sol"])
+        settings.svgAuthor = .astra63
+        #expect((try body(settings)["svg"] as? [String: String]) == ["model": "gpt-6.3-astra"])
     }
 
     @Test func sendsNoAuthorForOtherFormats() throws {
@@ -544,6 +546,8 @@ struct SVGAuthorTests {
         #expect(try JSONDecoder().decode(GenerationSettings.self, from: Data(chosen.utf8)).svgAuthor == .sol)
         let newer = #"{"outputFormat":"svg","svgAuthor":"gpt-6.2-astra"}"#
         #expect(try JSONDecoder().decode(GenerationSettings.self, from: Data(newer.utf8)).svgAuthor == .astra62)
+        let newest = #"{"outputFormat":"svg","svgAuthor":"gpt-6.3-astra"}"#
+        #expect(try JSONDecoder().decode(GenerationSettings.self, from: Data(newest.utf8)).svgAuthor == .astra63)
     }
 
     @Test func readsTheAuthorsUsage() throws {
